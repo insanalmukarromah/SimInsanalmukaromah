@@ -1,0 +1,6 @@
+{
+  "name": "Insan Al Mukaromah",
+  "description": "Sistem Informasi Akademik & Monitoring Perkembangan Santri (SIM-IAM) Madrasah Insan Al Mukaromah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

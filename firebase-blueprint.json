@@ -1,0 +1,399 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and RBAC role assignment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "email": { "type": "string", "description": "Verified Google account email." },
+        "displayName": { "type": "string", "description": "Display name." },
+        "role": { "type": "string", "enum": ["ADMIN", "KEPALA_MADRASAH", "GURU", "ORANG_TUA"] },
+        "teacherId": { "type": "string", "description": "Linked Teacher document ID if staff." },
+        "assignedClassId": { "type": "string", "description": "Homeroom class ID if Guru." },
+        "linkedStudentIds": { "type": "array", "description": "Linked Student IDs if Orang Tua." },
+        "adminUids": { "type": "array", "description": "Admin UIDs authorized to manage user accounts." },
+        "phone": { "type": "string", "description": "Contact phone number." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "email", "displayName", "role", "teacherId", "assignedClassId", "linkedStudentIds", "adminUids", "phone", "createdAt", "updatedAt"]
+    },
+    "RoleAssignment": {
+      "title": "RoleAssignment",
+      "description": "Pre-assigned role and child/class linkage by email address managed by Admin.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "KEPALA_MADRASAH", "GURU", "ORANG_TUA"] },
+        "teacherId": { "type": "string" },
+        "assignedClassId": { "type": "string" },
+        "linkedStudentIds": { "type": "array" },
+        "adminUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "teacherId", "assignedClassId", "linkedStudentIds", "adminUids", "createdAt", "updatedAt"]
+    },
+    "SchoolProfile": {
+      "title": "SchoolProfile",
+      "description": "Madrasah profile, academic year, and Kemenag Hijri adjustment offset.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string" },
+        "nslpq": { "type": "string" },
+        "address": { "type": "string" },
+        "headmasterName": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "hijriOffsetDays": { "type": "integer" },
+        "updatedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolName", "nslpq", "address", "headmasterName", "academicYear", "hijriOffsetDays", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "MadrasahClass": {
+      "title": "MadrasahClass",
+      "description": "Madrasah class / rombel with homeroom teacher.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "level": { "type": "string" },
+        "homeroomTeacherId": { "type": "string" },
+        "homeroomTeacherName": { "type": "string" },
+        "homeroomTeacherUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "parentUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "level", "homeroomTeacherId", "homeroomTeacherName", "homeroomTeacherUid", "staffUids", "parentUids", "createdAt", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Madrasah teacher master record.",
+      "type": "object",
+      "properties": {
+        "teacherCode": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "userUid": { "type": "string" },
+        "assignedClassId": { "type": "string" },
+        "assignedClassName": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherCode", "fullName", "email", "phone", "userUid", "assignedClassId", "assignedClassName", "staffUids", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Santri master record with elaborated biodata, profile photo, class, and linked parent UIDs.",
+      "type": "object",
+      "properties": {
+        "studentCode": { "type": "string" },
+        "fullName": { "type": "string" },
+        "classId": { "type": "string" },
+        "className": { "type": "string" },
+        "parentName": { "type": "string" },
+        "parentEmail": { "type": "string" },
+        "parentUids": { "type": "array" },
+        "staffUids": { "type": "array" },
+        "gender": { "type": "string", "enum": ["L", "P"] },
+        "birthInfo": { "type": "string" },
+        "address": { "type": "string" },
+        "entryYear": { "type": "string" },
+        "readingTarget": { "type": "string" },
+        "parentPhone": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentCode", "fullName", "classId", "className", "parentName", "parentEmail", "parentUids", "staffUids", "gender", "birthInfo", "address", "entryYear", "readingTarget", "parentPhone", "photoBase64", "createdAt", "updatedAt"]
+    },
+    "SarprasItem": {
+      "title": "SarprasItem",
+      "description": "Madrasah facility and equipment inventory item.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "condition": { "type": "string", "enum": ["BAIK", "PERLU_PERBAIKAN", "RUSAK"] },
+        "notes": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "quantity", "condition", "notes", "staffUids", "createdAt", "updatedAt"]
+    },
+    "SyllabusItem": {
+      "title": "SyllabusItem",
+      "description": "Curriculum syllabus topic for religious subjects and memorization.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "className": { "type": "string" },
+        "category": { "type": "string", "enum": ["FIQH_IBADAH", "SEJARAH_ISLAM", "HAFALAN_QURAN", "HAFALAN_DOA"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "targetPeriod": { "type": "string" },
+        "completedStatus": { "type": "boolean" },
+        "staffUids": { "type": "array" },
+        "parentUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "className", "category", "title", "description", "targetPeriod", "completedStatus", "staffUids", "parentUids", "createdAt", "updatedAt"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Dual-date Gregorian & Hijri academic calendar event.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "hijriLabel": { "type": "string" },
+        "category": { "type": "string", "enum": ["KEGIATAN", "HARI_BESAR", "RAMADHAN", "UJIAN", "LIBUR"] },
+        "staffUids": { "type": "array" },
+        "parentUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "dateKey", "hijriLabel", "category", "staffUids", "parentUids", "createdAt", "updatedAt"]
+    },
+    "TeacherAttendance": {
+      "title": "TeacherAttendance",
+      "description": "Daily teacher attendance record managed by Admin and Kepala Madrasah.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "status": { "type": "string", "enum": ["HADIR", "IZIN", "SAKIT", "ALPA"] },
+        "notes": { "type": "string" },
+        "recordedByUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "teacherId", "teacherName", "teacherUid", "status", "notes", "recordedByUid", "staffUids", "createdAt", "updatedAt"]
+    },
+    "StudentAttendance": {
+      "title": "StudentAttendance",
+      "description": "Daily santri attendance record.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "classId": { "type": "string" },
+        "status": { "type": "string", "enum": ["HADIR", "SAKIT", "IZIN", "ALPA"] },
+        "notes": { "type": "string" },
+        "recordedByUid": { "type": "string" },
+        "substituteTeacherFlag": { "type": "boolean" },
+        "staffUids": { "type": "array" },
+        "parentUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "studentId", "studentName", "classId", "status", "notes", "recordedByUid", "substituteTeacherFlag", "staffUids", "parentUids", "createdAt", "updatedAt"]
+    },
+    "HancaRecord": {
+      "title": "HancaRecord",
+      "description": "Daily Iqro / Al-Quran evaluation with structured Hanca position and standardized 4-tier verdict.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "classId": { "type": "string" },
+        "bookType": { "type": "string", "enum": ["IQRO", "AL_QURAN"] },
+        "iqroVolume": { "type": "integer" },
+        "iqroPage": { "type": "integer" },
+        "iqroLine": { "type": "integer" },
+        "quranSurah": { "type": "string" },
+        "quranAyah": { "type": "string" },
+        "materialDetail": { "type": "string" },
+        "status": { "type": "string", "enum": ["LANCAR", "BELUM_LANCAR", "DIULANGI", "PERLU_BIMBINGAN"] },
+        "notes": { "type": "string" },
+        "recordedByUid": { "type": "string" },
+        "substituteTeacherFlag": { "type": "boolean" },
+        "staffUids": { "type": "array" },
+        "parentUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "studentId", "studentName", "classId", "bookType", "iqroVolume", "iqroPage", "iqroLine", "quranSurah", "quranAyah", "materialDetail", "status", "notes", "recordedByUid", "substituteTeacherFlag", "staffUids", "parentUids", "createdAt", "updatedAt"]
+    },
+    "LearningProgress": {
+      "title": "LearningProgress",
+      "description": "Daily religious subject and memorization progress.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "classId": { "type": "string" },
+        "category": { "type": "string", "enum": ["FIQH_IBADAH", "SEJARAH_ISLAM", "HAFALAN_QURAN", "HAFALAN_DOA"] },
+        "memorizationTopic": { "type": "string" },
+        "fiqhTopic": { "type": "string" },
+        "historyTopic": { "type": "string" },
+        "notes": { "type": "string" },
+        "recordedByUid": { "type": "string" },
+        "substituteTeacherFlag": { "type": "boolean" },
+        "staffUids": { "type": "array" },
+        "parentUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "studentId", "studentName", "classId", "category", "memorizationTopic", "fiqhTopic", "historyTopic", "notes", "recordedByUid", "substituteTeacherFlag", "staffUids", "parentUids", "createdAt", "updatedAt"]
+    },
+    "YaumiyahLog": {
+      "title": "YaumiyahLog",
+      "description": "Teacher-recorded daily 5-prayer, Sunnah, and Ramadhan (Shaum & Tarawih) checklist.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "classId": { "type": "string" },
+        "subuh": { "type": "boolean" },
+        "dzuhur": { "type": "boolean" },
+        "ashar": { "type": "boolean" },
+        "maghrib": { "type": "boolean" },
+        "isya": { "type": "boolean" },
+        "shaumActive": { "type": "boolean" },
+        "shaumDone": { "type": "boolean" },
+        "tarawih": { "type": "boolean" },
+        "shaumSunnahSeninKamis": { "type": "boolean" },
+        "sholatDuha": { "type": "boolean" },
+        "sholatTahajjud": { "type": "boolean" },
+        "validatedByTeacher": { "type": "boolean" },
+        "updatedByUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "parentUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "studentId", "studentName", "classId", "subuh", "dzuhur", "ashar", "maghrib", "isya", "shaumActive", "shaumDone", "tarawih", "shaumSunnahSeninKamis", "sholatDuha", "sholatTahajjud", "validatedByTeacher", "updatedByUid", "staffUids", "parentUids", "createdAt", "updatedAt"]
+    },
+    "RaporRecord": {
+      "title": "RaporRecord",
+      "description": "Annual student report card with Kepala Madrasah approval workflow.",
+      "type": "object",
+      "properties": {
+        "academicYear": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "classId": { "type": "string" },
+        "className": { "type": "string" },
+        "quranScore": { "type": "integer" },
+        "memorizationScore": { "type": "integer" },
+        "fiqhScore": { "type": "integer" },
+        "historyScore": { "type": "integer" },
+        "characterScore": { "type": "integer" },
+        "teacherNote": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "status": { "type": "string", "enum": ["DRAFT", "SUBMITTED", "APPROVED"] },
+        "approvedByName": { "type": "string" },
+        "approvedAtText": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "parentUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["academicYear", "studentId", "studentName", "studentCode", "classId", "className", "quranScore", "memorizationScore", "fiqhScore", "historyScore", "characterScore", "teacherNote", "teacherName", "status", "approvedByName", "approvedAtText", "staffUids", "parentUids", "createdAt", "updatedAt"]
+    },
+    "RamadhanLog": {
+      "title": "RamadhanLog",
+      "description": "Full-month 30-day Ramadhan fasting (Shaum) checklist shared between parents and teachers.",
+      "type": "object",
+      "properties": {
+        "hijriYear": { "type": "integer" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "classId": { "type": "string" },
+        "completedDays": { "type": "array" },
+        "validatedByTeacher": { "type": "boolean" },
+        "updatedByUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "parentUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hijriYear", "studentId", "studentName", "classId", "completedDays", "validatedByTeacher", "updatedByUid", "staffUids", "parentUids", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and RBAC role metadata."
+    },
+    "/role_assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/RoleAssignment" },
+      "description": "Admin-managed role invitations by email."
+    },
+    "/school_profile/{profileId}": {
+      "schema": { "$ref": "#/entities/SchoolProfile" },
+      "description": "Madrasah profile and Hijri calendar offset."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/MadrasahClass" },
+      "description": "Madrasah classes and homeroom teachers."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Teacher master records."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student master records."
+    },
+    "/sarpras/{itemId}": {
+      "schema": { "$ref": "#/entities/SarprasItem" },
+      "description": "Facilities and equipment inventory."
+    },
+    "/syllabus/{syllabusId}": {
+      "schema": { "$ref": "#/entities/SyllabusItem" },
+      "description": "Curriculum syllabus items."
+    },
+    "/calendar_events/{eventId}": {
+      "schema": { "$ref": "#/entities/CalendarEvent" },
+      "description": "Dual-date academic calendar events."
+    },
+    "/attendance_teachers/{recordId}": {
+      "schema": { "$ref": "#/entities/TeacherAttendance" },
+      "description": "Daily teacher attendance logs."
+    },
+    "/attendance_students/{recordId}": {
+      "schema": { "$ref": "#/entities/StudentAttendance" },
+      "description": "Daily student attendance logs."
+    },
+    "/hanca_records/{recordId}": {
+      "schema": { "$ref": "#/entities/HancaRecord" },
+      "description": "Daily Iqro / Al-Quran evaluation logs."
+    },
+    "/learning_progress/{recordId}": {
+      "schema": { "$ref": "#/entities/LearningProgress" },
+      "description": "Daily religious subject and memorization progress."
+    },
+    "/yaumiyah_logs/{recordId}": {
+      "schema": { "$ref": "#/entities/YaumiyahLog" },
+      "description": "Daily 5-prayer and Ramadhan fasting checklists."
+    },
+    "/ramadhan_logs/{recordId}": {
+      "schema": { "$ref": "#/entities/RamadhanLog" },
+      "description": "Full-month 30-day Ramadhan fasting checklists."
+    },
+    "/rapor_records/{raporId}": {
+      "schema": { "$ref": "#/entities/RaporRecord" },
+      "description": "Annual e-Rapor records."
+    }
+  }
+}
